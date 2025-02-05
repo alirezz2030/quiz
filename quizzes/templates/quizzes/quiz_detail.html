@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>{{ quiz.title }}</h1>
+  <p>{{ quiz.description }}</p>
+
+  <!-- For test takers: a button to start the quiz -->
+  <p><strong>Instructions:</strong> When you click the <em>Start Quiz</em> button, the quiz will begin with a timer counting down and the questions will be displayed in pages.</p>
+  <a class="btn btn-primary" href="{% url 'quizzes:quiz_attempt' quiz.pk %}">Start Quiz</a>
+
+  <!-- For quiz creators: show share link -->
+  {% if user == quiz.created_by %}
+  <div class="share-link" style="margin-top: 1rem;">
+    <label><strong>Share Link:</strong></label>
+    <input type="text" id="shareLink" style="width: 80%;" value="{{ request.build_absolute_uri }}take/{{ quiz.pk }}/" readonly>
+    <button class="btn btn-secondary" onclick="copyToClipboard()">Copy</button>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+function copyToClipboard() {
+    var copyText = document.getElementById("shareLink");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999); // For mobile devices
+    document.execCommand("copy");
+    alert("Link copied: " + copyText.value);
+}
+</script>
+{% endblock %}

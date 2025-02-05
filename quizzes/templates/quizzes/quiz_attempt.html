@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <h1>{{ quiz.title }}</h1>
+  <p><strong>Time Limit:</strong> {{ time_limit }} minute{{ time_limit|pluralize }}</p>
+
+  <!-- Timer Display -->
+  <div id="timer" style="color: green; font-size: 1.5em; margin-bottom: 1rem;"></div>
+
+  <!-- Quiz Form Container -->
+  <form id="quiz-form" method="post">
+    {% csrf_token %}
+    <div id="questions-container">
+      {% for field in form %}
+        <div class="question" style="margin-bottom: 1rem;">
+          <p><strong>Question {{ forloop.counter }}: {{ field.label }}</strong></p>
+          <div>{{ field }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Instead of a submit button, we use a styled link that submits the form -->
+    <a href="#" class="btn btn-danger" onclick="document.getElementById('quiz-form').submit(); return false;">Submit Quiz</a>
+  </form>
+</div>
+
+<script>
+  // Get the time limit from the context (in minutes)
+  const durationMinutes = {{ time_limit|default:10 }};
+  let timeRemaining = durationMinutes * 60; // seconds
+  const timerDisplay = document.getElementById('timer');
+
+  function updateTimer() {
+    let minutes = Math.floor(timeRemaining / 60);
+    let seconds = timeRemaining % 60;
+    timerDisplay.textContent = minutes + "m " + (seconds < 10 ? "0" + seconds : seconds) + "s remaining";
+    if(timeRemaining <= 0) {
+      alert("Time is up! Your quiz will be submitted.");
+      document.getElementById('quiz-form').submit();
+      clearInterval(timerInterval);
+    }
+    timeRemaining--;
+  }
+
+  // Start the countdown as soon as the page loads.
+  const timerInterval = setInterval(updateTimer, 1000);
+</script>
+{% endblock %}

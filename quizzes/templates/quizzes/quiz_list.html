@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+  <h1>Available Quizzes</h1>
+  <ul class="quiz-list">
+    {% for quiz in quizzes %}
+      <li>
+        <a class="btn btn-primary" href="{% url 'quizzes:quiz_detail' quiz.pk %}">
+          {{ quiz.title }}
+        </a>
+      </li>
+    {% empty %}
+      <li>No quizzes available at the moment.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

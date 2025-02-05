@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <h1>Welcome to the Quiz Project</h1>
+  {% if user.is_authenticated %}
+    <!-- Quiz Create Button -->
+    <a href="{% url 'quizzes:quiz_create' %}" class="btn btn-primary">Create Quiz</a>
+  {% else %}
+    <p>Please <a href="{% url 'accounts:login' %}">login</a> to create your own quizzes.</p>
+  {% endif %}
+  <!-- Other home page content -->
+</div>
+{% endblock %}

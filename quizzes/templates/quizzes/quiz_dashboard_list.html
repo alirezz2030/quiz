@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>My Quiz Dashboard</h1>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Time Limit (minutes)</th>
+        <th>Created At</th>
+        <th>Submissions</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for quiz in quizzes %}
+        <tr>
+          <td>{{ quiz.title }}</td>
+          <td>{{ quiz.time_limit }}</td>
+          <td>{{ quiz.created_at }}</td>
+          <td>{{ quiz.submissions.count }}</td>
+          <td>
+            <a href="{% url 'quizzes:quiz_dashboard' quiz.pk %}" class="btn btn-secondary btn-sm">Dashboard</a>
+            <a href="{% url 'quizzes:quiz_edit' quiz.pk %}" class="btn btn-info btn-sm">Edit</a>
+            <a href="{% url 'quizzes:quiz_delete' quiz.pk %}" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5">You haven't created any quizzes yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

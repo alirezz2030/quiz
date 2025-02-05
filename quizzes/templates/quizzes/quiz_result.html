@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Quiz Results</h1>
+  <p>Your Score: <strong>{{ submission.score }}</strong> out of {{ submission.quiz.questions.count }}</p>
+  <hr>
+  <h2>Review Your Answers</h2>
+  <ul class="list-group">
+    {% for answer in submission.answers.all %}
+      <li class="list-group-item">
+        <strong>Question:</strong> {{ forloop.counter }}<br>
+        <strong>Your Answer:</strong> {{ answer.selected_choice.text }}<br>
+        {% for choice in answer.question.choices.all %}
+          {% if choice.is_correct %}
+            <strong>Correct Answer:</strong> {{ choice.text }}
+          {% endif %}
+        {% endfor %}
+      </li>
+    {% endfor %}
+  </ul>
+  <br>
+
+</div>
+{% endblock %}
+
+

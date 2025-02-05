@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <h1>Create a New Quiz</h1>
+  <form method="post" id="quiz-create-form">
+    {% csrf_token %}
+    <fieldset>
+      <legend>Quiz Details</legend>
+      {{ quiz_form.as_p }}
+      {% if quiz_form.errors %}
+        <div class="alert alert-danger">
+          {{ quiz_form.errors }}
+        </div>
+      {% endif %}
+    </fieldset>
+    <hr>
+    <fieldset>
+      <legend>Questions</legend>
+      <div id="formset-container">
+        {{ formset.management_form }}
+        {% for form in formset %}
+          <div class="question-form">
+            <h3>Question {{ forloop.counter }}</h3>
+            {{ form.as_p }}
+            {% if form.errors %}
+              <div class="alert alert-danger">
+                {{ form.errors }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <button type="button" id="add-question" class="btn btn-secondary">Add Another Question</button>
+    </fieldset>
+    <br>
+    <button type="submit" class="btn btn-success">Create Quiz</button>
+  </form>
+</div>
+
+<!-- Hidden template for a new question form -->
+<div id="empty-form-template" style="display:none;">
+  <div class="question-form">
+    <h3>Question __num__</h3>
+    {{ formset.empty_form.as_p }}
+  </div>
+</div>
+
+<script>
+  document.getElementById("add-question").addEventListener("click", function(e) {
+    e.preventDefault();
+    var container = document.getElementById("formset-container");
+    var totalFormsInput = document.querySelector('input[name="form-TOTAL_FORMS"]');
+    var currentCount = parseInt(totalFormsInput.value);
+    var emptyFormTemplate = document.getElementById("empty-form-template").innerHTML;
+    // Replace the __prefix__ placeholder with the new form index
+    var newFormHtml = emptyFormTemplate.replace(/__prefix__/g, currentCount);
+    newFormHtml = newFormHtml.replace(/__num__/g, currentCount + 1);
+    // Create a new container for the form
+    var newDiv = document.createElement("div");
+    newDiv.innerHTML = newFormHtml;
+    container.appendChild(newDiv);
+    // Increment the TOTAL_FORMS count
+    totalFormsInput.value = currentCount + 1;
+  });
+</script>
+{% endblock %}

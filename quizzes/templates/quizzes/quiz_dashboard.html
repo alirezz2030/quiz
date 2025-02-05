@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Dashboard: {{ quiz.title }}</h1>
+  <div class="mb-3">
+    <a class="btn btn-secondary" href="{% url 'quizzes:quiz_edit' quiz.pk %}">Edit Quiz</a>
+    <a class="btn btn-danger" href="{% url 'quizzes:quiz_delete' quiz.pk %}">Delete Quiz</a>
+  </div>
+  <h2>Submissions</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Score</th>
+        <th>Submitted At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for submission in quiz.submissions.all %}
+        <tr>
+          <td>{{ submission.user.username }}</td>
+          <td>{{ submission.score }} / {{ quiz.questions.count }}</td>
+          <td>{{ submission.submitted_at }}</td>
+          <td>
+            <a class="btn btn-primary btn-sm" href="{% url 'quizzes:quiz_result' submission.pk %}">View Result</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="4">No submissions yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
