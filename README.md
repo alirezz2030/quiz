@@ -21,7 +21,7 @@ I am not a frontend developer and if you are , you are welcomed in here to show 
 
 1. **Clone the repository**:
    ```sh
-   git clone https://github.com/Alirezz2020/quiz.git
+   git clone https://github.com/Alirezz2030/quiz.git
    cd  path (QuizProject)
 
 2.Create a virtual environment (optional but recommended):
